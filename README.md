@@ -1,4 +1,25 @@
-# Linux Window Selection Indicator
+# Linux Window Selection Indicator — GNOME focused-window outline
+
+Linux Window Selection Indicator is a GNOME focused-window outline extension for users who
+want a visible border that follows the active application window.
+
+[![Last commit: 2026-11-19](docs/badges/last-commit.svg)](https://github.com/mikaeltorni/linux_window_selection_indicator/commits/master) [![Commits in 30 days: 6 as of 2026-11-25](docs/badges/commit-activity.svg)](https://github.com/mikaeltorni/linux_window_selection_indicator/graphs/commit-activity) [![Open issues: 0 as of 2026-11-25](docs/badges/issues.svg)](https://github.com/mikaeltorni/linux_window_selection_indicator/issues)
+
+Activity snapshot from GitHub’s default branch on 2026-11-25.
+
+[Installation](#install) · [Pointer settings](#live-pointer-controls) · [Verification](#verification) · [Installer commands](#installer-lifecycle) · [MIT license](LICENSE.md)
+
+## Quick start
+
+Run as the desktop user in GNOME. The installer enables the focused-window outline.
+
+```bash
+bash install.sh --list-components
+bash install.sh --select outline
+bash install.sh --detect
+```
+
+The Ubuntu 24.04.5 GNOME 46 X11 workstation VM detected the outline and confirmed its extension was active.
 
 A small GNOME Shell extension that draws a 4px teal outline at 60% opacity
 around the focused application window. It follows focus, moves, resizes, and
