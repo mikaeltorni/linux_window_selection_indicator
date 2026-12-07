@@ -1,5 +1,7 @@
 # Linux Window Selection Indicator — GNOME focused-window outline
 
+This repository is part of [Mt_stack](https://github.com/mikaeltorni/mt_stack), a collection of independent Linux setup projects.
+
 Linux Window Selection Indicator is a GNOME focused-window outline extension for users who
 want a visible border that follows the active application window.
 
