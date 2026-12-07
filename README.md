@@ -143,13 +143,13 @@ continues to decide agent lifecycle colors and renders those in its own Kitty
 outlines; this repository owns only the focused-window indication.
 
 The indicator reads GNOME Shell's focused window directly. It does not read or
-publish Phrase Automation notes, ACC status snapshots, prompts, or agent state,
-so the teal focus indicator never appears as content in the Phrase Automation
+publish Linux Keyboard Workflows notes, ACC status snapshots, prompts, or agent state,
+so the teal focus indicator never appears as content in the Linux Keyboard Workflows
 note display. When an ACC terminal is focused, its ACC status outline and this
 focus indicator are independent layers.
 
 The focused-window outline is stacked immediately above the window in GNOME's
-window group. Always on top application popups, including Phrase Automation's
+window group. Always on top application popups, including Linux Keyboard Workflows's
 notes overlay, and GNOME Shell chrome remain above it.
 
 ## Verification
