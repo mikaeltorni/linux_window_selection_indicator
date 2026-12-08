@@ -15,10 +15,17 @@ want a visible border that follows the active application window.
 
 ## Quick start
 
-Run as the desktop user in GNOME. The installer enables the focused-window outline.
+Clone the repository and list its installer components:
 
 ```bash
+git clone https://github.com/mikaeltorni/linux_window_selection_indicator.git
+cd linux_window_selection_indicator
 bash install.sh --list-components
+```
+
+Install the extension from the target user's GNOME session:
+
+```bash
 bash install.sh --select outline
 bash install.sh --detect
 ```
