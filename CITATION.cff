@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: If you use Linux Window Selection Indicator, please cite this repository.
+title: Linux Window Selection Indicator
+type: software
+authors:
+- given-names: Mikael
+  family-names: Törni
+repository-code: https://github.com/mikaeltorni/linux_window_selection_indicator
+license: MIT
+abstract: Linux Window Selection Indicator is a GNOME focused-window outline extension for users who want a visible border
+  that follows the active application window.
+keywords:
+- gnome-shell
+- window-focus
+- window-outline
