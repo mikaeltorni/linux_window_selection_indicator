@@ -145,6 +145,25 @@ installer. `on` and `off` preserve the maximum length. Invalid lengths or extra
 arguments fail without changing settings. If `~/.local/bin` is absent from your
 shell's PATH, use `~/.local/bin/lwsi` directly.
 
+### Settings reference
+
+The extension is `window-selection-indicator@local` (GNOME Shell 45–50),
+deployed to `~/.local/share/gnome-shell/extensions/window-selection-indicator@local/`
+and appended to `org.gnome.shell enabled-extensions`. Its schema
+`org.gnome.shell.extensions.window-selection-indicator` has two keys:
+
+| Key | Type | Range | Default | Effect |
+| --- | --- | --- | --- | --- |
+| `pointer-enabled` | bool | — | `false` | Show the cursor-to-window pointer vector. |
+| `pointer-max-length` | int | 1–1000 | `100` | Maximum pointer length in px. |
+
+Change them with the installed schema dir
+(`WSI_SETTINGS_DIR`, default `$XDG_CACHE_HOME/linux-window-selection-indicator/schemas`)
+or via `lwsi` / the installer's `--ptr-length N` (1–1000, default 100; CLI wins
+over `LWSI_PTR_LENGTH`). The outline itself (4 px teal at 60% opacity around the
+focused window) is not configurable and the extension registers no keyboard
+shortcuts. `WSI_TARGET_DIR` overrides the deploy path for tests.
+
 Agent Command Center can install this component from a sibling checkout. It
 continues to decide agent lifecycle colors and renders those in its own Kitty
 outlines; this repository owns only the focused-window indication.
