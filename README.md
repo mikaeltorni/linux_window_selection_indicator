@@ -87,6 +87,11 @@ promised. The paint-time sampling follows GNOME's
 [content rendering interface](https://raw.githubusercontent.com/GNOME/gnome-shell/gnome-46/js/ui/magnifier.js)
 and the [Mutter frame sequence](https://raw.githubusercontent.com/GNOME/mutter/gnome-46/clutter/clutter/clutter-stage-view.c).
 
+## Requirements
+
+- **Tested on:** Ubuntu 24.04.5 LTS (x86_64) with GNOME Shell 46 on X11 — the workstation VM used for verification.
+- GNOME Shell 45–50 (extension `metadata.json`)
+
 ## Install
 
 Run `bash install.sh` from this checkout for the component menu (or defaults
