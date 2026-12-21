@@ -19,6 +19,6 @@ msg() { wsi_log INFO "$*"; }
 source "$SCRIPT_DIR/installer/components.sh"
 wsi_resolve_target
 if [[ " ${FRAMEWORK_ARGS[*]} " == *' --help '* || " ${FRAMEWORK_ARGS[*]} " == *' -h '* ]]; then
-    printf 'Pointer options: --ptr-length N (1–1000, default 100); LWSI_PTR=on/off; LWSI_PTR_LENGTH=N\n'
+    printf 'Pointer options: --ptr-length N (1–1000, default 100); WSI_PTR=on/off; WSI_PTR_LENGTH=N\n'
 fi
 component_main "${FRAMEWORK_ARGS[@]}"

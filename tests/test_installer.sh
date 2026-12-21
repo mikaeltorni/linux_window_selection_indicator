@@ -34,21 +34,21 @@ done
 export GSETTINGS_SCHEMA_DIR="$HOME/.local/share/gnome-shell/extensions/window-selection-indicator@local/schemas"
 [[ "$(gsettings get org.gnome.shell.extensions.window-selection-indicator pointer-enabled)" == false ]]
 glib-compile-schemas --strict --dry-run "$root/window-selection-indicator@local/schemas"
-LWSI_PTR=on bash "$root/install.sh" --default >/dev/null
+WSI_PTR=on bash "$root/install.sh" --default >/dev/null
 [[ "$(gsettings get org.gnome.shell.extensions.window-selection-indicator pointer-enabled)" == true ]]
-LWSI_PTR=off bash "$root/install.sh" --all >/dev/null
+WSI_PTR=off bash "$root/install.sh" --all >/dev/null
 [[ "$(gsettings get org.gnome.shell.extensions.window-selection-indicator pointer-enabled)" == false ]]
-if LWSI_PTR='not on' WSI_TEST_HOME="$sandbox/invalid" bash "$root/install.sh" --default >/dev/null 2>&1; then
+if WSI_PTR='not on' WSI_TEST_HOME="$sandbox/invalid" bash "$root/install.sh" --default >/dev/null 2>&1; then
     printf 'invalid pointer environment was accepted\n' >&2
     exit 1
 fi
 [[ ! -e "$sandbox/invalid" ]]
-LWSI_PTR_LENGTH=95 bash "$root/install.sh" --select ptr >/dev/null
+WSI_PTR_LENGTH=95 bash "$root/install.sh" --select ptr >/dev/null
 [[ "$(gsettings get org.gnome.shell.extensions.window-selection-indicator pointer-max-length)" == 95 ]]
 bash "$root/install.sh" --ptr-length 75 --default >/dev/null
 [[ "$(gsettings get org.gnome.shell.extensions.window-selection-indicator pointer-max-length)" == 75 ]]
 for invalid in 0 -1 1001 '95 px' 1.5 99999999999999999999999999; do
-    if LWSI_PTR_LENGTH="$invalid" bash "$root/install.sh" --default >/dev/null 2>&1; then
+    if WSI_PTR_LENGTH="$invalid" bash "$root/install.sh" --default >/dev/null 2>&1; then
         printf 'invalid length was accepted: %s\n' "$invalid" >&2
         exit 1
     fi
@@ -61,7 +61,7 @@ printf '85\n' | bash "$root/install.sh" --configure-component ptr >/dev/null
 for args in '--ptr-length=' '--ptr-length'; do
     if bash "$root/install.sh" "$args" >/dev/null 2>&1; then exit 1; fi
 done
-LWSI_PTR_LENGTH=90 bash "$root/install.sh" --default --ptr-length=0095 >/dev/null
+WSI_PTR_LENGTH=90 bash "$root/install.sh" --default --ptr-length=0095 >/dev/null
 [[ "$(gsettings get org.gnome.shell.extensions.window-selection-indicator pointer-max-length)" == 95 ]]
 # Configure before installation: no extension files are deployed by the prompt.
 printf '65\n' | env WSI_TEST_HOME="$sandbox/fresh" XDG_CONFIG_HOME="$sandbox/fresh-config" \

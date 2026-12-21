@@ -3,12 +3,12 @@
 
 # Validate environment overrides before any deployment or configuration writes.
 wsi_validate_pointer_env() {
-    case "${LWSI_PTR:-}" in
+    case "${WSI_PTR:-}" in
         ''|on|off) ;;
-        *) wsi_log ERROR 'LWSI_PTR must be on or off'; return 2 ;;
+        *) wsi_log ERROR 'WSI_PTR must be on or off'; return 2 ;;
     esac
-    if [[ -n "${LWSI_PTR_LENGTH:-}" ]]; then
-        wsi_validate_pointer_length "$LWSI_PTR_LENGTH" || return $?
+    if [[ -n "${WSI_PTR_LENGTH:-}" ]]; then
+        wsi_validate_pointer_length "$WSI_PTR_LENGTH" || return $?
     fi
 }
 
