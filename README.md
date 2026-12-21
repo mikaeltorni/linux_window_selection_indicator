@@ -119,14 +119,14 @@ and activate it with the X11 reload or the next Wayland login described above,
 then use `lwsi ptr on`. The current code excludes both indicators from drag-target
 picking, so the restored vector allows taskbar favourites to be reordered.
 
-Set `LWSI_PTR=on` or `LWSI_PTR=off` when running the installer to explicitly
-persist pointer enablement, for example `LWSI_PTR=off bash install.sh --default`.
+Set `WSI_PTR=on` or `WSI_PTR=off` when running the installer to explicitly
+persist pointer enablement, for example `WSI_PTR=off bash install.sh --default`.
 The override takes precedence over selecting `ptr`; omitting it preserves your
 current setting unless you explicitly install or uninstall `ptr`. GNOME Shell
 reads the saved setting live, so an export in a terminal alone has no effect.
 
 Configure the maximum length in the installer menu's `ptr` settings, or use
-`bash install.sh --select outline,ptr --ptr-length 95`. `LWSI_PTR_LENGTH=95`
+`bash install.sh --select outline,ptr --ptr-length 95`. `WSI_PTR_LENGTH=95`
 provides the same setting through the environment; the CLI option takes
 precedence. The accepted range is 1–1000 logical pixels. Length changes apply
 live and preserve the pointer's on/off setting. `--configure-component ptr`
@@ -165,7 +165,7 @@ and appended to `org.gnome.shell enabled-extensions`. Its schema
 Change them with the installed schema dir
 (`WSI_SETTINGS_DIR`, default `$XDG_CACHE_HOME/linux-window-selection-indicator/schemas`)
 or via `lwsi` / the installer's `--ptr-length N` (1–1000, default 100; CLI wins
-over `LWSI_PTR_LENGTH`). The outline itself (4 px teal at 60% opacity around the
+over `WSI_PTR_LENGTH`). The outline itself (4 px teal at 60% opacity around the
 focused window) is not configurable and the extension registers no keyboard
 shortcuts. `WSI_TARGET_DIR` overrides the deploy path for tests.
 
@@ -182,6 +182,23 @@ focus indicator are independent layers.
 The focused-window outline is stacked immediately above the window in GNOME's
 window group. Always on top application popups, including Linux Keyboard Workflows's
 notes overlay, and GNOME Shell chrome remain above it.
+
+## Environment variables
+
+Environment variables owned by this repository (all prefixed `WSI_`):
+
+| Variable | Default | Where read | Meaning |
+| --- | --- | --- | --- |
+| `WSI_PTR` | unset (`on` for a fresh `ptr` install) | `lib/pointer_settings.sh`, `lib/installer.sh` | `on`/`off`; persists pointer (cursor-to-window line) enablement during install. |
+| `WSI_PTR_LENGTH` | `100` (range 1–1000) | `lib/pointer_settings.sh`, `lib/installer.sh` | Maximum pointer line length in logical pixels; CLI `--ptr-length` takes precedence. |
+| `WSI_TEST_HOME` | unset | `tests/test_installer.sh` | Test-only sandbox home for the installer lifecycle test. |
+
+Internal shell paths (`WSI_TARGET_DIR`, `WSI_SCHEMA`, `WSI_SETTINGS_DIR`) are
+also `WSI_`-prefixed. The installer only reads these variables from its own
+process environment; it never writes them into the user's shell rc files,
+`/etc/environment`, or systemd units, so there is nothing to overwrite on the
+target system. `WSI_FORBIDDEN_MARKER` in `tests/check_standalone_support.py` is
+a test-only fixture.
 
 ## Verification
 
