@@ -124,7 +124,7 @@ wsi_prepare_settings() {
 wsi_configure_pointer() {
     wsi_prepare_settings || return 1
     local current typed
-    current="${WSI_PTR_LENGTH:-$(run_as_target env GSETTINGS_SCHEMA_DIR="$WSI_SETTINGS_DIR" gsettings get "$WSI_SCHEMA" pointer-max-length)}"
+    current="${WSI_PTR_LENGTH:-$(wsi_pointer_gsettings get pointer-max-length)}"
     printf 'Maximum cursor vector length in pixels, 1–1000 [%s]: ' "$current" >&2
     read -r typed || return 1
     WSI_PTR_LENGTH="${typed:-$current}"
