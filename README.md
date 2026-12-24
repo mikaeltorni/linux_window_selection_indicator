@@ -59,6 +59,11 @@ by default and needs `outline`.
 | `bash install.sh --uninstall ptr` | Turn off only the line |
 | `bash install.sh --uninstall outline` | Disable the extension; its files and line preference stay |
 
+No command needs `sudo`. The installer copies the extension, the `lwsi` command and its
+helper files into your home folder and adds the extension to GNOME's enabled list;
+[installed files](docs/installer.md#installed-files) lists the exact paths. To delete
+the files as well, [remove everything](docs/installer.md#remove-everything).
+
 To update, run `git pull && bash install.sh --reconfigure outline`, then load the
 extension again as above. You can also choose this project in the
 [mt_stack](https://github.com/mikaeltorni/mt_stack) installer. The
@@ -103,13 +108,16 @@ window and adds no keyboard shortcuts.
 
 ## Environment variables
 
-Both are optional and read only while the installer runs, for example
+These two are optional and read only while the installer runs, for example
 `WSI_PTR=off bash install.sh --default`. The result is saved in the settings above.
 
 | Variable | Default | What it does |
 | --- | --- | --- |
 | `WSI_PTR` | unset, which keeps your current setting | `on` or `off`; overrides the `ptr` selection |
 | `WSI_PTR_LENGTH` | unset, which keeps the saved length (`100` at first) | Maximum line length, 1–1000; `--ptr-length` wins over it |
+
+The [installer reference](docs/installer.md#shared-installer-variables) lists the
+optional variables for the target account, logs and saved selections.
 
 ## GNOME focused-window outline FAQ
 
@@ -133,14 +141,20 @@ It hides when the cursor is inside the focused window, when no window is focused
 
 Use [`lwsi`](#live-pointer-controls) to turn the line on or off and set its length. Its color and width are fixed.
 
+### Why is there no border after installing?
+
+Load the extension as described in [Quick start](#quick-start), then run `gnome-extensions info window-selection-indicator@local`. If it is enabled but not active, GNOME may have all user extensions turned off, which this installer does not change. Run `gsettings set org.gnome.shell disable-user-extensions false` to allow them.
+
 ### Why can I not drag favourites in the taskbar?
 
 An older loaded copy of the extension could block dragging. Run `lwsi ptr off` for an immediate fix. Then update, load the new code as described in [Quick start](#quick-start), and run `lwsi ptr on`.
 
 ## Related GNOME window tools
 
+Both are optional; the outline works without them.
+
 - [Linux Hotkey Window Tools](https://github.com/mikaeltorni/linux_hotkey_window_tools) moves and resizes windows with the pointer.
-- Agent Command Center draws its own status outlines around agent terminals; [the two are independent](docs/design.md#relationship-to-other-mt_stack-projects).
+- [Agent Command Center](https://github.com/mikaeltorni/linux_agent_command_center) draws its own status outlines around agent terminals; [the two are independent](docs/design.md#relationship-to-other-mt_stack-projects).
 
 ## Verification
 
