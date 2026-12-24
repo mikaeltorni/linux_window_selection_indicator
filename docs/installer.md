@@ -20,8 +20,8 @@ are the same IDs used by the terminal menu and programmatic actions.
 | `bash install.sh --detect` | Print `ID<TAB>installed` or `ID<TAB>absent`. |
 | `bash install.sh --export-selection` | Print selection JSON without applying it. |
 
-The shared interface also accepts `--config NAME` (an installation JSON name
-or path) and `--auth` (explicit permission for authenticated component actions).
+The shared interface also accepts `--config NAME` (a JSON file
+name in `installation_configs/`; folders in the name are ignored) and `--auth` (explicit permission for authenticated component actions).
 `--config=NAME`, `--select=ID,...`, `--reconfigure=ID,...`,
 `--uninstall=ID,...` and `--configure-component=ID` are equivalent forms.
 Advanced discovery is available through `--list-configurable-components`,
@@ -79,11 +79,35 @@ opens the same length prompt, including before the first install.
 - Settings schema prepared for the menu: `$XDG_CACHE_HOME/linux-window-selection-indicator/schemas`
   (`~/.cache` when `XDG_CACHE_HOME` is unset)
 
-## Internal and test-only variables
+## Remove everything
 
-`WSI_TARGET_DIR`, `WSI_SCHEMA` and `WSI_SETTINGS_DIR` are set by the scripts, not by
-you. `WSI_TEST_HOME` is the sandbox home for `tests/test_installer.sh`, and
-`WSI_FORBIDDEN_MARKER` is a fixture in `tests/check_standalone_support.py`.
+`--uninstall outline` turns the border off but keeps its files. To delete them too,
+run these commands as your desktop user:
+
+```bash
+bash install.sh --uninstall outline
+rm -rf ~/.local/share/gnome-shell/extensions/window-selection-indicator@local
+rm -rf ~/.local/lib/linux-window-selection-indicator
+rm -f ~/.local/bin/lwsi
+rm -rf "${XDG_CACHE_HOME:-$HOME/.cache}/linux-window-selection-indicator"
+```
+
+The saved line length and on/off choice stay in GNOME's settings and are used again
+if you reinstall.
+
+## Shared installer variables
+
+These are read only while the installer runs. None of them is required.
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `TARGET_USER` | current user | Desktop account to install for. With `sudo`, the account that ran `sudo` is used instead |
+| `ISC_CONFIG_NAME` | `default.json` | Selection file in `installation_configs/`; same as `--config` |
+| `ISC_LOG_DIR` | `.log/` in the checkout | Folder for the shared installer log, `installer_components.log` |
+| `ISC_LOG_LEVEL` | `debug` | Least important message to log: `verbose`, `debug`, `info`, `warn` or `error` |
+| `XDG_STATE_HOME` | `~/.local/state` | Records of installed components go to `isc/receipts/` below this folder |
+| `XDG_CACHE_HOME` | `~/.cache` | Where the menu's copy of the settings description is kept |
+| `ISC_COMPONENT_LIB_DIR`, `ISC_FUNCTIONS_DIR` | bundled copy | Another copy of the installer support files, for development |
 
 ## Run the tests
 
