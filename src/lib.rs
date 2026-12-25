@@ -1,0 +1,5 @@
+//! Shared parts of the window selection indicator's command-line helpers.
+
+pub mod gsettings;
+pub mod logging;
+pub mod pointer;

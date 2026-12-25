@@ -28,6 +28,7 @@ toward that window.
 - **Tested on:** Ubuntu 24.04.5 LTS (x86_64) with GNOME Shell 46 on X11, the workstation VM used for verification.
 - **Declared support:** GNOME Shell 45–50 (extension `metadata.json`).
 - **Tools:** Bash, Python 3 and the GNOME settings tools (`gsettings`, `glib-compile-schemas`). No extra Python packages.
+- **Rust:** the installer builds the `lwsi` command with your Cargo (1.75 or newer). If Cargo is missing on x86-64, it uses `curl` to download a checksum-verified Rust toolchain into `~/.cargo` and `~/.rustup` (about 800 MB). No C compiler is needed.
 - **Access:** no root, account or API key needed.
 
 ## Quick start
@@ -59,8 +60,7 @@ by default and needs `outline`.
 | `bash install.sh --uninstall ptr` | Turn off only the line |
 | `bash install.sh --uninstall outline` | Disable the extension; its files and line preference stay |
 
-No command needs `sudo`. The installer copies the extension, the `lwsi` command and its
-helper files into your home folder and adds the extension to GNOME's enabled list;
+No command needs `sudo`. The installer copies the extension and the `lwsi` command into your home folder and adds the extension to GNOME's enabled list;
 [installed files](docs/installer.md#installed-files) lists the exact paths. To delete
 the files as well, [remove everything](docs/installer.md#remove-everything).
 

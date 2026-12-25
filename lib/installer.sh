@@ -17,14 +17,22 @@ wsi_resolve_target() {
     WSI_SCHEMA="org.gnome.shell.extensions.window-selection-indicator"
 }
 
+# Remove the Bash files that lwsi needed before it became one binary.
+# Parameters: none. Returns: zero when they are absent, nonzero on failure.
+wsi_remove_shell_helpers() {
+    local folder="$TARGET_HOME/.local/lib/linux-window-selection-indicator"
+    [[ -d "$folder" ]] || return 0
+    run_as_target rm -f "$folder/logging.sh" "$folder/pointer_settings.sh" || return 1
+    run_as_target rmdir --ignore-fail-on-non-empty "$folder"
+}
+
 # Copy every runtime module and compile the schema; preserve other extensions.
 wsi_install() {
+    wsi_build || return 1
     wsi_log INFO "installing extension into $WSI_TARGET_DIR"
     local file enabled updated uuid="window-selection-indicator@local"
-    run_as_target install -D -m 0755 "$SCRIPT_DIR/bin/lwsi" "$TARGET_HOME/.local/bin/lwsi" || return 1
-    for file in logging.sh pointer_settings.sh; do
-        run_as_target install -D -m 0644 "$SCRIPT_DIR/lib/$file" "$TARGET_HOME/.local/lib/linux-window-selection-indicator/$file" || return 1
-    done
+    run_as_target install -D -m 0755 "$WSI_BIN_DIR/lwsi" "$TARGET_HOME/.local/bin/lwsi" || return 1
+    wsi_remove_shell_helpers || return 1
     for file in extension.js geometry.js pointerContent.js logging.js metadata.json; do
         run_as_target install -D -m 0644 "$SCRIPT_DIR/$uuid/$file" "$WSI_TARGET_DIR/$file" || return 1
     done

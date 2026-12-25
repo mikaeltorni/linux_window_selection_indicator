@@ -75,7 +75,7 @@ opens the same length prompt, including before the first install.
 ## Installed files
 
 - Extension: `~/.local/share/gnome-shell/extensions/window-selection-indicator@local/`
-- Command: `~/.local/bin/lwsi`, with helpers in `~/.local/lib/linux-window-selection-indicator/`
+- Command: `~/.local/bin/lwsi`. Upgrading removes the helper files older releases kept in `~/.local/lib/linux-window-selection-indicator/`
 - Settings schema prepared for the menu: `$XDG_CACHE_HOME/linux-window-selection-indicator/schemas`
   (`~/.cache` when `XDG_CACHE_HOME` is unset)
 
@@ -87,7 +87,6 @@ run these commands as your desktop user:
 ```bash
 bash install.sh --uninstall outline
 rm -rf ~/.local/share/gnome-shell/extensions/window-selection-indicator@local
-rm -rf ~/.local/lib/linux-window-selection-indicator
 rm -f ~/.local/bin/lwsi
 rm -rf "${XDG_CACHE_HOME:-$HOME/.cache}/linux-window-selection-indicator"
 ```
@@ -114,6 +113,7 @@ These are read only while the installer runs. None of them is required.
 From the project checkout, run:
 
 ```sh
+cargo test
 node tests/test_pointer.cjs
 node tests/test_pointer_paint.cjs
 bash tests/test_installer.sh

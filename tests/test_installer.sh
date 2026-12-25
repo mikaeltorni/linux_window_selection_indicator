@@ -21,6 +21,9 @@ listing="$(bash "$root/install.sh" --list-components)"
 bash "$root/install.sh" --default >/dev/null
 export GSETTINGS_SCHEMA_DIR="$HOME/.local/share/gnome-shell/extensions/window-selection-indicator@local/schemas"
 [[ "$(gsettings get org.gnome.shell.extensions.window-selection-indicator pointer-enabled)" == false ]]
+# An upgrade removes the Bash files earlier releases installed beside lwsi.
+mkdir -p "$HOME/.local/lib/linux-window-selection-indicator"
+touch "$HOME/.local/lib/linux-window-selection-indicator/"{logging,pointer_settings}.sh
 bash "$root/install.sh" --select outline,ptr >/dev/null
 [[ "$(gsettings get org.gnome.shell.extensions.window-selection-indicator pointer-enabled)" == true ]]
 bash "$root/install.sh" --default >/dev/null
@@ -98,9 +101,7 @@ if "$command" ptr on extra >/dev/null 2>&1; then exit 1; fi
 [[ "$("$command" ptr status)" == 'ptr off 95px' ]]
 "$command" ptr on >/dev/null
 [[ "$("$command" ptr status)" == 'ptr on 95px' ]]
-for file in logging.sh pointer_settings.sh; do
-    cmp "$root/lib/$file" "$HOME/.local/lib/linux-window-selection-indicator/$file"
-done
+[[ ! -e "$HOME/.local/lib/linux-window-selection-indicator" ]]
 
 # Removal disables the outline while retaining its files and pointer preference.
 cat > "$sandbox/bin/gnome-extensions" <<'SH'
