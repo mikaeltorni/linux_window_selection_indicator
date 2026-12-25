@@ -30,7 +30,7 @@ wsi_remove_shell_helpers() {
 wsi_install() {
     wsi_build || return 1
     wsi_log INFO "installing extension into $WSI_TARGET_DIR"
-    local file enabled updated uuid="window-selection-indicator@local"
+    local file uuid="window-selection-indicator@local"
     run_as_target install -D -m 0755 "$WSI_BIN_DIR/lwsi" "$TARGET_HOME/.local/bin/lwsi" || return 1
     wsi_remove_shell_helpers || return 1
     for file in extension.js geometry.js pointerContent.js logging.js metadata.json; do
@@ -38,20 +38,7 @@ wsi_install() {
     done
     run_as_target install -D -m 0644 "$SCRIPT_DIR/$uuid/schemas/$WSI_SCHEMA.gschema.xml" "$WSI_TARGET_DIR/schemas/$WSI_SCHEMA.gschema.xml" || return 1
     run_as_target glib-compile-schemas --strict "$WSI_TARGET_DIR/schemas" || return 1
-    enabled="$(run_as_target gsettings get org.gnome.shell enabled-extensions)" || return 1
-    if [[ "$enabled" != *"'$uuid'"* ]]; then
-        updated="$(python3 - "$enabled" "$uuid" <<'PY'
-import ast
-import json
-import sys
-
-extensions = ast.literal_eval(sys.argv[1].removeprefix('@as '))
-extensions.append(sys.argv[2])
-print(json.dumps(extensions))
-PY
-)" || return 1
-        run_as_target gsettings set org.gnome.shell enabled-extensions "$updated" || return 1
-    fi
+    run_as_target "$WSI_BIN_DIR/wsi-enable-extension" || return 1
     if [[ -n "${WSI_PTR_LENGTH:-}" ]]; then
         wsi_set_pointer_length "$WSI_PTR_LENGTH" || return 1
     fi
