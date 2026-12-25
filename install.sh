@@ -5,6 +5,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/lib/logging.sh"
 source "$SCRIPT_DIR/lib/pointer_settings.sh"
+source "$SCRIPT_DIR/lib/build.sh"
 source "$SCRIPT_DIR/lib/installer.sh"
 wsi_parse_installer_args "$@"
 
