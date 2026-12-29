@@ -42,8 +42,7 @@ bash install.sh --select outline
 bash install.sh --detect
 ```
 
-Then load the extension: on X11 press `Alt+F2`, type `r` and press Enter; on Wayland,
-log out and back in. A teal border should appear around the focused window.
+Log out and back in to load the extension. A teal border should appear around the focused window.
 
 ## Install
 
